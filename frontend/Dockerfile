@@ -50,11 +50,4 @@ EXPOSE 3000
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
 
-# Note: create-next-app templates don't output standalone mode by default,
-# so we will configure it in next.config.ts. For dev simplicity, if we run in dev
-# we can use:
-# CMD ["node", "server.js"]
-# But since our template does not enable standalone by default, let's write a standard Dockerfile
-# that runs:
-# CMD ["npm", "start"]
-# Let's adjust this runner to be a standard build-and-run runner to ensure it works out-of-the-box.
+CMD ["node", "server.js"]
