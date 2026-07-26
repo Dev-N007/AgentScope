@@ -44,6 +44,10 @@ Every user query triggers a parent execution trace (`POST /api/chat`) containing
 - **AI Engine**: Google Gemini API (`gemini-1.5-flash`)
 - **Containerization**: Docker & Docker Compose
 
+## AI Tools Used
+- ChatGPT
+- Google AntiGravity
+
 ---
 
 ## 📂 Folder Structure
