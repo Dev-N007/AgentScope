@@ -1,0 +1,40 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  batch:
+    send_batch_size: 1000
+    timeout: 1s
+    send_batch_max_size: 2000
+
+exporters:
+  debug:
+    verbosity: basic
+
+  otlp/signoz:
+    endpoint: ${SIGNOZ_ENDPOINT}
+    tls:
+      insecure: true
+    # If using SigNoz Cloud, header token is injected here
+    headers:
+      "signoz-access-token": "${SIGNOZ_ACCESS_TOKEN}"
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [debug, otlp/signoz]
+    metrics:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [debug, otlp/signoz]
+    logs:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [debug, otlp/signoz]
