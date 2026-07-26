@@ -115,7 +115,7 @@ GEMINI_API_KEY=your_actual_gemini_api_key_here
 ```
 
 ### Step 2: Boot Services
-To boot the Next.js frontend, FastAPI backend, PostgreSQL, and OpenTelemetry Collector in one command:
+To boot the Next.js frontend, FastAPI backend, PostgreSQL, ClickHouse database, SigNoz query-service, SigNoz frontend console, and OpenTelemetry Collector in one command:
 ```bash
 docker compose up --build -d
 ```
@@ -123,19 +123,14 @@ docker compose up --build -d
 Once loaded, access the following URLs in your browser:
 - **AgentScope Landing Page**: [http://localhost:3000](http://localhost:3000)
 - **AgentScope Chat Console**: [http://localhost:3000/chat](http://localhost:3000/chat)
+- **SigNoz Console**: [http://localhost:3301](http://localhost:3301)
 - **FastAPI Documentation**: [http://localhost:8000/docs](http://localhost:8000/docs)
 
-### Step 3: Connect SigNoz Dashboard
-If you want to view telemetry locally, start a standalone local SigNoz instance or link to SigNoz Cloud:
-- **SigNoz Cloud**:
-  Uncomment the SigNoz Cloud block in your `.env` file and insert your region URL and Access Ingestion Token:
-  ```ini
-  SIGNOZ_ENDPOINT=ingest.us.signoz.io:443
-  SIGNOZ_ACCESS_TOKEN=your_token_here
-  ```
-  Restart the docker services to pick up the configurations: `docker compose up -d`.
-- **SigNoz Standalone Local**:
-  If running SigNoz locally separately, they listen to `localhost:3301` and receive trace data automatically over `localhost:4317`.
+### Step 3: Observability Dashboard
+No cloud configuration is needed! The platform runs a self-hosted SigNoz suite out-of-the-box:
+*   Traces, custom SRE metrics (token spend, latencies), and warning/error logs are automatically collected and routed to ClickHouse.
+*   You can visualize full execution trees and traceback details inside the SigNoz console at [http://localhost:3301](http://localhost:3301).
+
 
 ---
 
